@@ -184,3 +184,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .col__shot, .col__tiles { margin-top: 18px; }
   .col--contact { padding-right: 24px; }
 }
+/* packaging gallery (renders of the 3D models in Samya Studio) */
+.col--pack { flex-basis: min(640px, 44vw); }
+.pack { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.pack a { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 6px; border-radius: 14px; text-decoration: none; background: radial-gradient(circle at 50% 38%, rgba(242, 197, 143, 0.22), rgba(255, 255, 255, 0.03) 70%); transition: transform 0.4s var(--ease), background 0.3s; }
+.pack a:hover { transform: translateY(-5px); background: radial-gradient(circle at 50% 38%, rgba(242, 197, 143, 0.38), rgba(255, 255, 255, 0.05) 70%); }
+.pack img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
+.pack span { font-size: 0.72rem; font-weight: 600; color: rgba(255, 255, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.col__shot--studio { margin-top: 18px; }
+.pack__cta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; font-size: 1.08rem; transition: padding 0.3s var(--ease), color 0.3s; }
+.pack__cta:hover { padding-left: 8px; color: var(--gold); }
+.pack__cta em { font-style: normal; font-size: 0.82rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
+.pcard__gallery { display: flex; gap: 8px; margin: 0 0 12px; }
+.pcard__gallery img { width: 30%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: radial-gradient(circle at 50% 40%, rgba(195, 148, 102, 0.3), rgba(255, 255, 255, 0.35) 70%); padding: 6px; }
+@media (max-height: 800px) and (min-width: 769px) { .col__shot--studio { display: none; } }
+@media (max-width: 768px) {
+  .col--pack { flex-basis: 88vw; }
+  .pack { gap: 6px; margin-top: 16px; }
+  .pack span { font-size: 0.62rem; }
+  .pcard__gallery img { width: 25%; }
+}
+.col__shot--studio img { object-position: center; }

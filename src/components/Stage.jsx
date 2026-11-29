@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { EDUCATION, ME, PROJECTS, SKILLS } from '../data.js'
+import { EDUCATION, ME, PACKAGING, PROJECTS, SKILLS } from '../data.js'
 import { celebrate } from '../confetti.js'
 
 /* One pinned, scroll-driven scene (like a short film):
@@ -23,18 +23,20 @@ const EYES = [
   { l: 42.0, t: 48.364, w: 6.182, h: 4.0, il: 27.94, it: 11.36, iw: 52.94, ih: 81.82 },
   { l: 52.0, t: 47.818, w: 6.364, h: 4.364, il: 15.71, it: 12.5, iw: 54.29, ih: 79.17 },
 ]
-const SHOT = { dsert: 'shot-dsert.jpg' }
+const SHOT = { dsert: 'shot-dsert.jpg', studio: 'shot-studio.jpg' }
 const RESUME = [
   { when: 'Studying', what: EDUCATION.degree, where: `${EDUCATION.school} · CGPA 8.1` },
   { when: 'Sep 2025', what: 'Winner, Hack for Humanity', where: 'SRM IST · built DisasterGuard' },
   { when: 'Aug 2026', what: 'Commonwealth Bank job simulation', where: 'Forage · UI/UX, product, data' },
   { when: 'Ongoing', what: 'UROP research', where: 'AI grading of handwritten answer scripts' },
+  { when: 'Nov 2026', what: 'Samya Studio', where: '9 packaging designs in an interactive 3D box' },
   { when: 'Ongoing', what: 'Brand & digital, D-SERT', where: 'Logo, packaging, content, website' },
 ]
 const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]))
 const COLUMNS = [
-  { n: '01', title: 'Design & Brand', sub: 'Brand · Packaging · UI', items: ['dsert', 'wrapt', 'cba'] },
-  { n: '02', title: 'AI & Web', sub: 'Research · Apps', items: ['urop', 'sia', 'disasterguard'] },
+  { n: '01', key: 'design', title: 'Design & Brand', sub: 'Brand · Packaging · UI', items: ['dsert', 'wrapt', 'cba'] },
+  { n: '02', key: 'pack', title: 'Packaging', sub: 'Shoe boxes · Cups · Bags', items: [] },
+  { n: '03', key: 'ai', title: 'AI & Web', sub: 'Research · Apps', items: ['urop', 'sia', 'disasterguard'] },
 ]
 
 export default function Stage() {
@@ -240,6 +242,7 @@ export default function Stage() {
             <h2 className="pcard__title">{p.title}</h2>
             <p className="pcard__kind">{p.kind}</p>
             <p className="pcard__line">{p.line}</p>
+            {p.gallery && <div className="pcard__gallery">{p.gallery.map((g) => <img key={g} src={`img/pack/${g}.webp`} alt="" loading="lazy" />)}</div>}
             <ul className="pcard__points">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>
             <p className="pcard__tags">{p.tags.join(' · ')}</p>
             {p.links.length > 0 && (
@@ -254,11 +257,26 @@ export default function Stage() {
           <div className="panel__track" ref={trackRef}>
             <div className="col col--head"><h2 className="panel__title">Works</h2><p className="panel__hint">Keep scrolling →</p></div>
             {COLUMNS.map((c) => (
-              <div key={c.n} className="col">
+              <div key={c.n} className={`col col--${c.key}`}>
                 <p className="col__n">{c.n}</p>
                 <h3 className="col__title">{c.title}</h3>
                 <p className="col__sub">{c.sub}</p>
-                {c.n === '01'
+                {c.key === 'pack' ? (
+                  <>
+                    <ul className="pack">
+                      {PACKAGING.map((d) => (
+                        <li key={d.id}>
+                          <a href={ME.studio} target="_blank" rel="noopener noreferrer" title={`${d.name} · ${d.kind}`}>
+                            <img src={`img/pack/${d.id}.webp`} alt={`${d.name}, ${d.kind}`} loading="lazy" />
+                            <span>{d.name}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <a className="col__shot col__shot--studio" href={ME.studio} target="_blank" rel="noopener noreferrer"><i /><img src={`img/${SHOT.studio}`} alt="Samya Studio: an open box of packaging designs" loading="lazy" /></a>
+                    <a className="pack__cta" href={ME.studio} target="_blank" rel="noopener noreferrer"><span><img className="col__ico" src="img/studio.webp" alt="" />Samya Studio</span><em>Open the box ↗</em></a>
+                  </>
+                ) : c.key === 'design'
                   ? <a className="col__shot" href={byId.dsert.links[0].href} target="_blank" rel="noopener noreferrer"><i /><img src={`img/${SHOT.dsert}`} alt="D-SERT website" loading="lazy" /></a>
                   : <div className="col__tiles">{c.items.map((id) => <span key={id} style={{ '--tint': byId[id].tint }}><img src={`img/${byId[id].img}.webp`} alt="" loading="lazy" /></span>)}</div>}
                 <ul className="col__rows">
@@ -269,16 +287,16 @@ export default function Stage() {
                       <li key={id}>
                         {link
                           ? <a href={link.href} target="_blank" rel="noopener noreferrer"><span><img className="col__ico" src={`img/${p.img}.webp`} alt="" />{p.title}</span><em>{link.label} ↗</em></a>
-                          : <div><span><img className="col__ico" src={`img/${p.img}.webp`} alt="" />{p.title}</span><em>{p.id === 'urop' ? 'Research' : 'Case study'}</em></div>}
+                          : <div><span><img className="col__ico" src={`img/${p.img}.webp`} alt="" />{p.title}</span><em>{p.note || (p.id === 'urop' ? 'Research' : 'Details')}</em></div>}
                       </li>
                     )
                   })}
                 </ul>
-                {c.n === '02' && <p className="col__awards"><span>Awards</span>Winner · Hack for Humanity 2025</p>}
+                {c.key === 'ai' && <p className="col__awards"><span>Awards</span>Winner · Hack for Humanity 2025</p>}
               </div>
             ))}
             <div className="col">
-              <p className="col__n">03</p>
+              <p className="col__n">04</p>
               <h3 className="col__title">Skills</h3>
               {SKILLS.map((g) => (
                 <div key={g.group} className="col__skills">
@@ -288,11 +306,12 @@ export default function Stage() {
               ))}
             </div>
             <div className="col col--contact">
-              <p className="col__n">04</p>
-              <p className="contact__open"><i />Open to internships · UI/UX · Product</p>
+              <p className="col__n">05</p>
+              <p className="contact__open"><i />Open to internships · UI/UX · Product · Packaging</p>
               <p className="contact__hi">Let's make something.</p>
               <a className="contact__mail" href={`mailto:${ME.email}`}>{ME.email}</a>
               <div className="contact__links">
+                <a href={ME.studio} target="_blank" rel="noopener noreferrer">Samya Studio ↗</a>
                 <a href={ME.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                 <a href={ME.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 <a className="is-solid" href={ME.cv} download="Samya-Chadha-CV.pdf" onClick={celebrate}>Download CV ↓</a>

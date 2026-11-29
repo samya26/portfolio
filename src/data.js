@@ -7,11 +7,27 @@ export const ME = {
   linkedin: 'https://www.linkedin.com/in/samyachadha26',
   github: 'https://github.com/samya26',
   cv: 'Samya-Chadha-CV.pdf',
+  studio: 'https://samya-studio-5u64.vercel.app',
   location: 'Chennai, India',
 }
 
 // The objects that orbit my head, in order. Each one is a project.
 export const PROJECTS = [
+  {
+    id: 'studio',
+    img: 'studio',
+    title: 'Samya Studio',
+    kind: 'Packaging design · Interactive 3D',
+    line: 'Nine packaging designs of mine, packed into a 3D box you can open and explore.',
+    points: [
+      'Shoe boxes, café cups, carry bags and a skincare tube, each its own brand',
+      'Pick any one up to spin it and see its colours, type and idea',
+    ],
+    gallery: ['mova-box', 'saanjh-cup', 'knott-bag'],
+    tags: ['Packaging', 'Branding', 'Three.js'],
+    links: [{ label: 'Open the box', href: 'https://samya-studio-5u64.vercel.app' }],
+    tint: '#c39466',
+  },
   {
     id: 'dsert',
     img: 'dsert',
@@ -95,12 +111,13 @@ export const PROJECTS = [
     ],
     tags: ['UI/UX', 'Product', 'Data'],
     links: [],
+    note: 'Simulation',
     tint: '#f2c230',
   },
 ]
 
 export const SKILLS = [
-  { group: 'Design & product', items: ['UI/UX', 'Interaction design', 'Prototyping', 'User flows', 'Visual design', 'Branding', 'Packaging', 'Requirements', 'BDD'] },
+  { group: 'Design & product', items: ['UI/UX', 'Packaging', 'Branding', 'Interaction design', 'Prototyping', 'User flows', 'Visual design', 'Requirements', 'BDD'] },
   { group: 'Code', items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'HTML/CSS', 'React', 'Vite', 'Three.js', 'Streamlit', 'Tailwind CSS'] },
   { group: 'AI & ML', items: ['Gemini API', 'OpenCV', 'TrOCR', 'CRAFT', 'Sentence-BERT', 'BERT cross-encoders', 'LLMs'] },
   { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Cursor', 'Excel', 'Unreal Engine (learning)'] },
@@ -109,3 +126,16 @@ export const SKILLS = [
 export const EDUCATION = { school: 'SRM Institute of Science and Technology', degree: 'B.Tech, Computer Science and Engineering', detail: 'CGPA 8.1 / 10 · Chennai' }
 
 export const AWARDS = [{ title: 'Winner, Hack for Humanity 2025', by: 'SRM IST · School of Computing · Sep 2025', note: 'Built DisasterGuard' }]
+
+// Packaging pieces shown as a gallery (images are renders of the 3D models in Samya Studio).
+export const PACKAGING = [
+  { id: 'acin-box', name: 'ACIN', kind: 'Running shoe box' },
+  { id: 'mova-box', name: 'MOVA', kind: 'Sneaker box' },
+  { id: 'knott-bag', name: 'KNOTT', kind: 'Shoe store bag' },
+  { id: 'saanjh-cup', name: 'Saanjh Chai', kind: 'Chai cup' },
+  { id: 'ora-tube', name: 'ORA', kind: 'Face wash tube' },
+  { id: 'mellow-bag', name: 'Mellow', kind: 'Café bag' },
+  { id: 'brio-cup', name: 'Brio', kind: 'Coffee cup' },
+  { id: 'dolce-cup', name: 'Dolce', kind: 'Coffee cup' },
+  { id: 'mori-cup', name: 'Mori', kind: 'Coffee cup' },
+]
