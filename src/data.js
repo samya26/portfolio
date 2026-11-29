@@ -96,7 +96,8 @@ export const PROJECTS = [
       'Built at Hack for Humanity, SRM IST, and won (Sep 2025)',
     ],
     tags: ['React', 'TypeScript', 'Leaflet'],
-    links: [{ label: 'Live demo', href: 'https://hack-humanity.vercel.app' }],
+    links: [],
+    note: 'Winner',
     tint: '#5aa7e6',
   },
   {
