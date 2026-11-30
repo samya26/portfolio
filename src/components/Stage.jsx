@@ -215,12 +215,14 @@ export default function Stage() {
         ))}
 
         <div className="intro" ref={introRef}>
-          <h1 className="intro__title">About Samya</h1>
-          <p className="intro__bio">
-            I'm Samya, a designer who codes. I spend my days on interfaces, brands and packaging,
-            and the code that makes them real. I love taking one idea all the way, from sketch to shelf.
-          </p>
-          <div className="intro__scroll" aria-hidden="true"><span>Scroll</span><i /></div>
+          <h1 className="intro__title">Hi, I'm Samya</h1>
+          <p className="intro__bio">I design packaging and brands, and build them on the web.</p>
+          <p className="intro__open"><i />Open to internships · Dec–Jan · Gurgaon or remote</p>
+          <div className="intro__cta">
+            <button type="button" className="intro__btn intro__btn--solid" onClick={() => goBeat(P0 + N + 1.4)}>See my work</button>
+            <a className="intro__btn" href={ME.studio} target="_blank" rel="noopener noreferrer">Open the box ↗</a>
+          </div>
+          <div className="intro__scroll" aria-hidden="true"><span>or scroll</span><i /></div>
         </div>
 
         <aside className="resume" ref={resumeRef} aria-label="Résumé">
@@ -323,8 +325,7 @@ export default function Stage() {
 
         <div className="corner corner--tl" aria-hidden="true"><b>{ME.name}</b><span>Designer &amp; developer</span></div>
         <div className="sparkles" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} />)}</div>
-        <div className="corner corner--bl" aria-hidden="true">Design · Code · Play</div>
-        <div className="corner corner--r" aria-hidden="true">Based in Chennai</div>
+        <div className="corner corner--r" aria-hidden="true">Based in Chennai &amp; Gurgaon</div>
         <div className="progress" aria-hidden="true"><i ref={barRef} /></div>
       </div>
     </section>

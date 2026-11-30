@@ -205,3 +205,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .pcard__gallery img { width: 25%; }
 }
 .col__shot--studio img { object-position: center; }
+/* front page: clearer intro, buttons, readable small text */
+.intro__title { text-shadow: 0 4px 24px rgba(120, 30, 50, 0.35); }
+.intro__bio { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(1.05rem, 1.45vw, 1.28rem); line-height: 1.4; margin-top: 12px; }
+.intro__open { margin: 12px auto 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(60, 15, 35, 0.28); color: #fff; font-size: 0.82rem; font-weight: 600; }
+.intro__open i { width: 8px; height: 8px; border-radius: 50%; background: #7ee2a0; box-shadow: 0 0 0 3px rgba(126, 226, 160, 0.25); }
+.intro__cta { margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; pointer-events: auto; }
+.intro__btn { height: 46px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.9); background: transparent; color: #fff; font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; transition: transform 0.25s var(--ease), background 0.25s; }
+.intro__btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.14); }
+.intro__btn--solid { background: #fff; color: #7a2140; border-color: #fff; }
+.intro__btn--solid:hover { background: #fff; }
+.intro__scroll { margin-top: 14px; color: #fff; }
+.intro__scroll i { height: 30px; }
+.corner { color: #fff; text-shadow: 0 1px 8px rgba(80, 20, 40, 0.35); }
+.corner--r { font-size: 0.72rem; }
+@media (max-width: 768px) {
+  .intro { bottom: 4vh; }
+  .intro__title { font-size: clamp(3rem, 13vw, 4rem); }
+  .intro__bio { font-size: 1rem; max-width: 320px; }
+  .intro__open { font-size: 0.74rem; }
+  .intro__btn { height: 42px; padding: 0 18px; font-size: 0.88rem; }
+  .intro__scroll { display: none; }
+  .bubble { left: auto; right: 2%; top: 46%; }
+}
+.corner--r { z-index: 30; }

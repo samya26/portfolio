@@ -30,7 +30,6 @@ export default function App() {
   return (
     <>
       <nav className="top" aria-label="Links">
-        <a href={ME.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
         <a href={ME.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
         <a href={ME.cv} download="Samya-Chadha-CV.pdf" onClick={celebrate} className="top__cv" aria-label="Download CV">CV</a>
       </nav>
